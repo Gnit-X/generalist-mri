@@ -1,6 +1,5 @@
 #external{border-top:1px solid var(--rule);padding-block:60px 70px}
-#external .intro{max-width:840px}
-#external .intro,#external .source{text-wrap:pretty}
+#external .source{text-wrap:pretty}
 .ext-controls,.ext-plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
 .ext-controls{align-items:end;margin:32px 0 12px;padding:16px 0;border-block:1px solid var(--rule)}
 .ext-choice{display:flex;gap:17px;align-items:center}

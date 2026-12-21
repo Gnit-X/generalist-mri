@@ -87,18 +87,21 @@
     const x0=x+58*s,y0=y+76*s,d=64*s,e=68*s;
     ctx.strokeStyle=palette.accent;ctx.lineWidth=1.2;
     ctx.strokeRect(x0,y0,d,e);
+    let intersection=null;
     if(state.plane!==2){
       ctx.beginPath();
       if(state.plane===0){
         const a=x0+(state.pos[0]-88+.5)*s;
         ctx.moveTo(a,y0);ctx.lineTo(a,y0+e);
+        intersection=[bounds.left+a,bounds.top+y0+e];
       }else{
         const b=y0+(147-state.pos[1]+.5)*s;
         ctx.moveTo(x0,b);ctx.lineTo(x0+d,b);
+        intersection=[bounds.left+x0+d,bounds.top+b];
       }
       ctx.stroke();
     }
-    return [bounds.left+x0+d,bounds.top+y0,e];
+    return {right:bounds.left+x0+d,top:bounds.top+y0,bottom:bounds.top+y0+e,intersection};
   }
   function detail(){
     const {ctx,w,h,bounds}=surface(flat),p=state.plane;
@@ -113,16 +116,34 @@
     }
     pick('#ax-result').textContent=data.count.toLocaleString('en-US')+' voxels';
     pick('#ax-mask p').textContent=data.count?'The amber outline traces the first whole-tumor mask on this slice.':'The first mask contains no labeled voxels on this slice.';
-    return [bounds.left+x,bounds.top+y,dh];
+    return {left:bounds.left+x-4,top:bounds.top+y-4,bottom:bounds.top+y+dh+4,gutter:bounds.left};
   }
   function joins(a,b){
     if(!guide.clientWidth)return;
     const {ctx,bounds}=surface(guide);
-    if(state.plane!==2||state.pos[2]!==58)return;
     ctx.save();ctx.translate(-bounds.left,-bounds.top);
-    ctx.strokeStyle=palette.accent;ctx.globalAlpha=.72;ctx.lineWidth=.8;ctx.setLineDash([3,3]);
-    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0]-4,b[1]-4);
-    ctx.moveTo(a[0],a[1]+a[2]);ctx.lineTo(b[0]-4,b[1]+b[2]+4);ctx.stroke();ctx.restore();
+    ctx.strokeStyle=palette.accent;ctx.globalAlpha=.9;ctx.lineWidth=1.1;ctx.setLineDash([4,3]);
+    const mid=(b.top+b.bottom)/2;
+    function connect(x,y,endY){
+      ctx.moveTo(x,y);
+      // The two-column layout puts the GT caption below the locator.
+      if(mid>a.bottom && endY>a.bottom){
+        ctx.lineTo(b.gutter,y);
+        ctx.lineTo(b.gutter,endY);
+      }
+      ctx.lineTo(b.left,endY);
+    }
+    ctx.beginPath();
+    if(a.intersection){
+      // The locator's z=58 intersects the central row of both orthogonal views.
+      connect(...a.intersection,mid);
+      ctx.lineTo(b.left+5,mid);
+    }else{
+      // The in-plane extent of the crop is shared by every axial slice.
+      connect(a.right,a.top,b.top);
+      connect(a.right,a.bottom,b.bottom);
+    }
+    ctx.stroke();ctx.restore();
   }
   function locate3d(){
     if(!bytes)return;

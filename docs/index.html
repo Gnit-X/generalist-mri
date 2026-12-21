@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An interactive companion to Solving 3D Brain MRI Tasks Out of the Box with a Frozen Multimodal Language Model. Follow a program from the first requested slice to the submitted mask.">
+<title>How GPT segments a 3D brain MRI · Interactive research article</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="article.css?v=12">
+<link rel="stylesheet" href="external.css?v=2">
+</head>
+<body>
+<a class="skip" href="#replay">Skip to the recorded run</a>
+<header id="top"><nav class="mast" aria-label="Article">
+ <a class="brand" href="#top">3D Brain MRI</a>
+ <div class="chapters"><a href="#explore">Explore</a><a href="#replay">Replay</a><a href="#harness">Harness</a><a href="#results">Results</a><a href="#external">Validation</a></div>
+ <div class="paper-links">
+  <a href="https://arxiv.org/abs/2612.30321" target="_blank" rel="noopener noreferrer" aria-label="View the paper on arXiv">arXiv ↗</a>
+  <a href="https://github.com/fdu-farm/Generalist-MRI" target="_blank" rel="noopener noreferrer" aria-label="View Generalist-MRI on GitHub">GitHub ↗</a>
+ </div>
+</nav></header>
+<main>
+<section id="explore" aria-labelledby="main-title">
+<article id="atlas-essay" aria-label="Interactive MRI figure">
+  <div class="night">
+    <div class="kicker">BraTS-PED &nbsp; / &nbsp; A visual essay</div>
+    <h1 id="main-title">How GPT segments <em>a 3D brain MRI</em></h1>
+    <p class="deck">A frozen model requests images, writes code and revises a tumor mask.</p>
+    <div class="plates">
+      <canvas class="plate-guide" aria-hidden="true"></canvas>
+      <figure class="reference">
+        <div class="window"><canvas id="ax-context" aria-label="T1ce at slice 58. Turquoise marks whole-tumor ground truth (GT), amber frames the enlarged region."></canvas></div>
+        <figcaption>GT<span class="cap">T1ce · fixed at z = 58</span></figcaption>
+      </figure>
+      <figure class="focus">
+        <div class="window"><canvas id="ax-slice" class="view-drag" aria-label="Local MRI slice"></canvas></div>
+        <figcaption><span id="ax-plane">Axial</span><span class="cap active" id="ax-position">T1ce · z = 58</span></figcaption>
+      </figure>
+      <figure class="orient">
+        <div class="window"><canvas id="ax-volume" class="turn-drag" aria-label="Local three-dimensional stack with the selected plane highlighted"></canvas></div>
+        <figcaption>Local volume<span class="cap"><button type="button" id="ax-spin" class="cursor-interaction" aria-label="Rotate stack. Arrow keys adjust the viewing angle.">↔ &nbsp; Rotate stack</button></span></figcaption>
+      </figure>
+    </div>
+    <label class="bar"><span id="ax-low">32</span><input id="ax-scroll" type="range" min="32" max="84" value="58" step="1" aria-label="Axial slice" style="--portion:50%"><span id="ax-high">84</span></label>
+    <div class="settings">
+      <div class="choices" role="group" aria-label="Viewing plane">
+        <span class="label">Plane</span>
+        <button type="button" class="cursor-interaction" data-p="2" aria-pressed="true">Axial</button>
+        <button type="button" class="cursor-interaction" data-p="1" aria-pressed="false">Coronal</button>
+        <button type="button" class="cursor-interaction" data-p="0" aria-pressed="false">Sagittal</button>
+      </div>
+      <div class="choices" role="group" aria-label="MRI sequence">
+        <span class="label">Sequence</span>
+        <button type="button" class="cursor-interaction" data-q="0" aria-pressed="true">T1ce</button>
+        <button type="button" class="cursor-interaction" data-q="1" aria-pressed="false">T2</button>
+        <button type="button" class="cursor-interaction" data-q="2" aria-pressed="false">FLAIR</button>
+      </div>
+    </div>
+    <div class="only-screen" aria-live="polite" id="ax-message"></div>
+  </div>
+  <div class="paper"><div class="plate-bottom">
+    <button class="article-jump" type="button" id="show-exchange">Replay this request ↓</button><div class="sections" role="group" aria-label="Recorded evidence">
+      <button type="button" class="cursor-interaction" data-stage="0" aria-pressed="true">Image request</button>
+      <button type="button" class="cursor-interaction" data-stage="1" aria-pressed="false">First mask</button>
+    </div>
+    <div class="bodyrow" id="ax-request">
+      <div class="copy"><h2 id="ax-request-title">Which slices did GPT request?</h2><p id="ax-request-text">GPT requested 13 axial positions in T1ce, T2 and FLAIR.</p></div>
+      <button type="button" class="follow cursor-interaction" id="ax-filter"><span id="ax-mode">View 13 slices</span><span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="bodyrow" id="ax-mask" hidden>
+      <div class="copy"><h2>What did the first mask cover?</h2><p>The amber outline follows the predicted whole tumor on this slice.</p></div>
+      <output id="ax-result" aria-label="Number of labeled voxels in the current plane"></output>
+    </div>
+  </div></div></article>
+
+</section>
+<section class="wrap chapter" id="method">
+ <div class="lead essay">
+  <p class="eyebrow">Method &nbsp; / &nbsp; Figure 1</p>
+  <h2>What can a frozen model <em>change?</em></h2>
+  <p>The model’s weights stay fixed. <strong>The program it writes can change with each scan.</strong></p>
+  <p>GPT requests images from an offline sandbox, runs Python on four MRI volumes and checks its own mask. It receives no labeled examples, ground truth (GT) mask or specialist neural network.</p>
+ </div>
+ <ol class="process" aria-label="Milestones from the opening scan">
+  <li><button data-main="21"><small>Observe</small><b>13 positions</b><span>Compare local T1ce, T2 and FLAIR views.</span></button></li>
+  <li><button data-main="40"><small>Measure</small><b>758 <i>vs.</i> 237</b><span>Median T2 signals in two sampled regions.</span></button></li>
+  <li><button data-main="57"><small>Compute</small><b>15,697 voxels</b><span>A graph cut helps produce a first tumor mask.</span></button></li>
+  <li><button data-main="88"><small>Submit</small><b>Revision 2</b><span>The revised mask is submitted for offline scoring.</span></button></li>
+ </ol>
+</section>
+<section id="replay" class="wrap chapter">
+ <p class="eyebrow">Replay &nbsp; / &nbsp; Condensed from recorded exchanges</p>
+ <h2>How GPT and the sandbox <em>work together</em></h2>
+ <div class="switchboard" id="selector">
+   <label><span>Dataset &amp; task</span><select id="dataset"></select></label>
+   <div class="case-field">
+    <label for="case">Case</label>
+    <button class="under" id="return-main" hidden>Back to opening case ↺</button>
+    <select id="case"></select>
+   </div>
+ </div>
+ <p class="context" id="task"></p>
+ <div id="playback">
+  <div class="transport">
+   <div class="turn-title"><span id="counter" aria-live="polite"></span><strong id="stage-title"></strong></div>
+   <div class="transport-links"><button id="start" class="under">Restart</button><button id="first" class="under">First mask</button><button id="end" class="under">Submission</button></div>
+  </div>
+  <div class="transport-row">
+   <button id="prev" aria-label="Previous step">←</button><button id="play" aria-label="Play replay">Play</button><button id="next" aria-label="Next step">→</button>
+   <input id="rail" type="range" min="1" value="1" aria-label="Replay step">
+  </div>
+  <div id="exchange"></div>
+ </div>
+ <div class="aside" id="after"></div>
+</section>
+<section id="harness" class="ink-section" aria-labelledby="harness-title">
+ <div class="wrap chapter review-grid">
+  <div class="essay">
+   <p class="eyebrow">Adaptive Harness</p>
+   <h2 id="harness-title">When should GPT <em>take another look?</em></h2>
+   <p>Repeated revisions cost tokens and lowered Dice in 5 of 20 pediatric tumor cases. We built the <strong>Adaptive Harness</strong> so GPT can use the current mask and images to decide whether to inspect another view, measure, revise or stop.</p>
+   <p id="review-result"></p>
+   <p class="source">See <a href="https://arxiv.org/pdf/2612.30321#page=11" target="_blank" rel="noopener noreferrer">Table 2</a> in the paper for detailed results.</p>
+  </div>
+  <figure>
+   <div class="tabs" id="wmh-layers" role="group" aria-label="White matter hyperintensity example">
+    <button data-layer="direct">First mask</button><button data-layer="judge">After review</button><button data-layer="reference">GT</button>
+   </div>
+   <img id="wmh" alt="White matter hyperintensity mask" width="360" height="360">
+   <figcaption><span id="wmh-caption" aria-live="polite"></span>Illustrative slice selected after scoring, z = 30.</figcaption>
+  </figure>
+ </div>
+</section>
+<section id="results" class="wrap chapter">
+ <div class="essay"><p class="eyebrow">Results &nbsp; / &nbsp; Table 1</p>
+  <h2>How far does this <em>generalize?</em></h2>
+  <p>The frozen model had the highest mean score on five of nine primary tasks. It led on pediatric tumors, infant tissues and all three classification tasks. A trained or fine-tuned comparator led on the other four.</p></div>
+ <div id="bench"></div>
+ <p class="source">Table 1a–c · GPT-6.2 Astra and the best trained or fine-tuned comparator for each task. Values are mean ± SD.</p>
+ <details id="programs">
+  <summary>How often did GPT reuse the same operations?</summary>
+  <p>For each segmentation task, the bars show the share of cases covered by the two most common combinations of operations.</p>
+  <div class="coverage"><div id="bars" aria-label="Share of cases covered by the two most common sets of operations"></div><div id="combos" aria-live="polite"></div></div>
+  <p class="source">Figure 2 · Parameters can vary within a combination. The percentages measure reuse, not accuracy.</p>
+ </details>
+</section>
+<section id="external" class="wrap chapter" aria-labelledby="external-title">
+ <p class="eyebrow">External validation &nbsp;/&nbsp; MR-RATE</p>
+ <h2 id="external-title">Segmenting tumors <em>in an external cohort</em></h2>
+ <p class="intro">We evaluated GPT on 20 postoperative glioma scans from MR-RATE. The five cases below had the highest whole-tumor Dice scores.</p>
+ <div class="ext-controls">
+  <label class="ext-choice"><span class="mini">Case</span><select id="ext-case" aria-label="External validation case"></select></label>
+  <div class="tabs" id="ext-sequence" role="group" aria-label="MRI sequence for all three images">
+   <button data-sequence="FLAIR">FLAIR</button><button data-sequence="T1w">T1w</button><button data-sequence="T2w">T2w</button>
+  </div>
+  <div class="ext-score"><span>Full-volume Dice</span><output id="ext-score" for="ext-case"></output></div>
+ </div>
+ <div class="ext-plates" id="ext-plates" aria-busy="true">
+  <figure class="ext-preview">
+   <div id="ext-mode" class="tabs" role="group" aria-label="Left image">
+    <button data-mode="input">Input</button><button data-mode="diff">Differences</button>
+   </div>
+   <canvas id="ext-input" width="400" height="400" role="img" aria-label="Input MRI"></canvas>
+  </figure>
+  <figure><figcaption><i class="ext-pred"></i>GPT mask</figcaption><canvas id="ext-gpt" width="400" height="400" role="img" aria-label="GPT prediction"></canvas></figure>
+  <figure><figcaption><i class="ext-ref"></i>Expert mask (GT)</figcaption><canvas id="ext-gt" width="400" height="400" role="img" aria-label="Expert mask (GT)"></canvas></figure>
+  <div id="ext-load" role="status" hidden></div>
+ </div>
+ <div class="ext-difference" id="ext-difference" hidden>
+  <span>Voxels on this slice</span>
+  <span><i class="ext-pred"></i>GPT only <strong id="ext-extra"></strong></span>
+  <span><i class="ext-ref"></i>GT only <strong id="ext-missed"></strong></span>
+ </div>
+ <div class="ext-rail">
+  <output id="ext-z" for="ext-range"></output>
+  <button id="ext-prev" aria-label="Previous axial slice">←</button>
+  <input type="range" id="ext-range" min="0" step="1" value="0" aria-label="Axial slice for all three views">
+  <button id="ext-next" aria-label="Next axial slice">→</button>
+  <div class="ext-jumps"><button class="under" id="ext-peak">Largest GT area</button><button class="under" id="ext-delta">Largest difference</button></div>
+ </div>
+ <p class="source" id="ext-qc" hidden></p>
+</section>
+<footer id="resources"><div class="wrap">
+ <div class="essay"><p class="eyebrow">Research article</p><h2>Solving 3D Brain MRI Tasks Out of the Box with a Frozen Multimodal Language Model</h2>
+ <p>Here the reusable component is a frozen model that can write, test and revise a procedure for an individual scan. The performance differences across tasks show where that flexibility still falls short.</p>
+ <div class="foot-links">
+  <a href="https://arxiv.org/abs/2612.30321" target="_blank" rel="noopener noreferrer">arXiv:2612.30321 ↗</a>
+  <a href="https://github.com/fdu-farm/Generalist-MRI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  <a href="#top">Back to top ↑</a>
+ </div></div>
+</div></footer>
+</main>
+<dialog id="zoom" aria-label="Recorded view"><div class="zoom-top"><span id="zoom-caption"></span><button id="close-zoom">Close ×</button></div><div id="magnify"><img id="zoom-img" alt="Enlarged recorded MRI view"></div></dialog>
+<script src="volume.js"></script><script src="atlas.js?v=3"></script><script src="evidence.js?v=5"></script><script src="dialogue.js?v=2"></script><script src="signals.js?v=2"></script><script src="article.js?v=11"></script>
+<script src="external/cohort.js?v=3"></script><script src="external.js?v=5"></script>
+</body></html>

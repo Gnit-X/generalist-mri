@@ -1,0 +1,85 @@
+
+    #atlas-essay{--night:#251a1b;--milk:#fff2dc;--amber:#f0bb84;--subtle:#d6c1b6;--paper:#f4f0e7;--ink:#34231e;--russet:#8c4022;--rule:#59413d;--ser:"Times New Roman",Times,serif;--sans:"Segoe UI",Arial,sans-serif;container-type:inline-size;background:var(--night);color:var(--milk);font:14px/1.4 var(--sans);text-align:center;isolation:isolate;color-scheme:dark}
+    #atlas-essay *{box-sizing:border-box}
+    #atlas-essay [hidden]{display:none!important}
+    #atlas-essay h1,#atlas-essay h2,#atlas-essay p,#atlas-essay figure{margin:0;padding:0}
+    #atlas-essay button{appearance:none;box-shadow:none;background:transparent;border-radius:0;border:0;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;min-height:0;touch-action:manipulation}
+    #atlas-essay button:focus-visible,#atlas-essay input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    #atlas-essay .night{padding:clamp(22px,3.9cqw,40px) 5.1% clamp(19px,2.7cqw,30px)}
+    #atlas-essay .kicker{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--amber);font:500 clamp(10px,1.18cqw,12px)/1.3 var(--sans);letter-spacing:.218em;text-transform:uppercase}
+    #atlas-essay .kicker:before,#atlas-essay .kicker:after{content:"";width:9%;height:1px;background:var(--rule)}
+    #atlas-essay h1{font:400 clamp(32px,5.9cqw,62px)/1.08 var(--ser);letter-spacing:-.034em;text-wrap:balance;margin:1.6cqw auto 0}
+    #atlas-essay h1 em{font-weight:400;color:var(--amber);white-space:nowrap}
+    #atlas-essay .deck{font:400 clamp(15px,1.96cqw,21px)/1.4 Georgia,var(--ser);color:var(--subtle);margin:1.2cqw auto 0;text-wrap:balance}
+    #atlas-essay .plates{display:grid;grid-template-columns:1fr 1fr 1fr;justify-content:center;position:relative;margin:2.6cqw 0 1.6cqw;isolation:isolate}
+    #atlas-essay .window{width:100%;height:28cqw;position:relative;display:flex;align-items:center;justify-content:center}
+    #atlas-essay canvas{display:block;width:100%;height:100%;background:transparent}
+    #atlas-essay .window canvas{position:absolute;inset:0}
+    #atlas-essay .plate-guide{position:absolute;inset:0;pointer-events:none;z-index:1}
+    #atlas-essay .view-drag{cursor:ns-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+    #atlas-essay .turn-drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+    #atlas-essay .turn-drag:active{cursor:grabbing}
+    #atlas-essay figcaption{font:italic 400 clamp(16px,2.18cqw,23px)/1.25 var(--ser);color:var(--milk);margin-top:1.35cqw}
+    #atlas-essay .cap{display:block;margin-top:5px;font:400 clamp(11px,1.37cqw,14px)/1.45 var(--sans);color:var(--subtle);letter-spacing:.014em}
+    #atlas-essay .cap.active{color:var(--amber)}
+    #atlas-essay #ax-spin{font:inherit;color:inherit;letter-spacing:inherit;display:inline-flex;align-items:center;padding:0 4px}
+    #atlas-essay #ax-spin:hover{color:var(--amber)}
+    #atlas-essay .bar{display:flex;align-items:center;justify-content:center;gap:15px;width:85%;margin:1.35cqw auto 1.3cqw;font:400 clamp(12px,1.5cqw,15px)/1.4 Consolas,monospace;font-variant-numeric:tabular-nums;color:var(--subtle)}
+    #atlas-essay .bar span{min-width:3ch}
+    #atlas-essay input[type=range]{display:block;width:100%;flex:1 1 0%;min-width:0;border:0;box-shadow:none;padding:0;margin:0;height:38px;appearance:none;background:transparent;touch-action:pan-y;cursor:ew-resize;color:var(--amber);outline-offset:1px}
+    #atlas-essay input[type=range]::-webkit-slider-runnable-track{height:2px;border:0;background:linear-gradient(to right,var(--amber) var(--portion),#77594e var(--portion))}
+    #atlas-essay input[type=range]::-webkit-slider-thumb{appearance:none;border:none;background:var(--amber);box-shadow:0 0 0 4px var(--night);width:15px;height:15px;border-radius:50%;margin-top:-6.5px}
+    #atlas-essay input[type=range]::-moz-range-track{height:2px;background:#77594e}
+    #atlas-essay input[type=range]::-moz-range-progress{height:2px;background:var(--amber)}
+    #atlas-essay input[type=range]::-moz-range-thumb{background:var(--amber);border:none;border-radius:50%;width:15px;height:15px}
+    #atlas-essay .settings{display:flex;align-items:baseline;justify-content:space-evenly;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:1.65cqw;gap:2px 22px}
+    #atlas-essay .choices,#atlas-essay .sections{display:flex;gap:clamp(14px,2.4cqw,25px);align-items:baseline;justify-content:center}
+    #atlas-essay .choices{font-size:clamp(13px,1.69cqw,17px);color:var(--subtle)}
+    #atlas-essay .label{font:500 clamp(10px,1.18cqw,12px)/1.25 var(--sans);letter-spacing:.13em;text-transform:uppercase}
+    #atlas-essay .choices .label{color:#c3a99b}
+    #atlas-essay .choices button,#atlas-essay .sections button{padding:6px 0 7px;border-bottom:2px solid transparent}
+    #atlas-essay .choices button[aria-pressed=true]{color:var(--amber);border-bottom-color:currentColor}
+    #atlas-essay .choices button:hover{color:var(--milk)}
+    #atlas-essay .paper{background:var(--paper);color:var(--ink);padding:clamp(19px,2.6cqw,29px) 6% clamp(22px,3cqw,30px);text-align:left}
+    #atlas-essay .sections{justify-content:flex-start;color:#73584a;font:500 clamp(11px,1.32cqw,14px)/1.3 var(--sans);letter-spacing:.11em;text-transform:uppercase;gap:24px}
+    #atlas-essay .sections button{text-transform:uppercase}
+    #atlas-essay .sections button[aria-pressed=true]{border-bottom-color:var(--russet);color:var(--russet)}
+    #atlas-essay .sections button:hover{color:var(--russet)}
+    #atlas-essay .bodyrow{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:14px 0 0}
+    #atlas-essay .copy h2{font:400 clamp(23px,3.05cqw,31px)/1.12 var(--ser);letter-spacing:-.022em;color:var(--ink)}
+    #atlas-essay .copy p{margin:8px 0 0;font:400 clamp(14px,1.78cqw,18px)/1.42 Georgia,var(--ser);color:#544138}
+    #atlas-essay .paper .follow{color:var(--russet);font-weight:500;padding:9px 0 6px;border-bottom:1px solid currentColor;font-size:clamp(13px,1.53cqw,16px);text-wrap:nowrap}
+    #atlas-essay .paper .follow:hover{color:var(--ink)}
+    #atlas-essay .paper .follow span{font-size:1.15em;padding-left:4px}
+    #atlas-essay #ax-result{color:var(--russet);font:italic 400 clamp(21px,2.9cqw,30px)/1.3 var(--ser);font-variant-numeric:tabular-nums}
+    #atlas-essay .only-screen{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+    @container (max-width:715px){
+      #atlas-essay .choices{gap:14px}
+      #atlas-essay .choices .label{display:none}
+      #atlas-essay .settings{justify-content:space-around}
+      #atlas-essay .bodyrow{grid-template-columns:1fr;gap:4px;justify-items:start}
+    }
+    @container (max-width:540px){
+      #atlas-essay h1{font-size:8.9cqw;margin:14px auto 0;max-width:95%}
+      #atlas-essay h1 em{display:block}
+      #atlas-essay .deck{font-size:14px;margin-top:12px;line-height:1.32}
+      #atlas-essay .plates{grid-template-columns:39fr 61fr;grid-template-rows:auto auto;align-items:center;margin:21px 0 11px}
+      #atlas-essay figure.focus{grid-row:1/3;grid-column:2}
+      #atlas-essay .window{height:28cqw}
+      #atlas-essay .focus .window{height:53cqw}
+      #atlas-essay .plate-guide{display:none}
+      #atlas-essay .reference{padding-bottom:13px}
+      #atlas-essay figcaption{font-size:15px;margin-top:4px}
+      #atlas-essay .focus figcaption{font-size:19px}
+      #atlas-essay .cap{font-size:11px;margin-top:2px}
+      #atlas-essay .bar{width:100%;gap:5px;margin:6px auto 9px}
+      #atlas-essay .settings{display:grid;justify-content:stretch;gap:2px}
+      #atlas-essay .choices{justify-content:space-between;gap:7px;font-size:14px}
+      #atlas-essay .choices .label{display:block;font-size:10px}
+      #atlas-essay .sections{gap:18px}
+      #atlas-essay .paper{padding-top:14px}
+      #atlas-essay .bodyrow{margin-top:12px}
+      #atlas-essay .kicker{gap:10px;letter-spacing:.16em}
+    }
+    @media(pointer:coarse){#atlas-essay .choices button,#atlas-essay .sections button,#atlas-essay .follow,#atlas-essay input[type=range],#atlas-essay #ax-spin{min-height:44px;min-width:44px}}
+  
